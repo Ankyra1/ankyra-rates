@@ -1,5 +1,5 @@
 {
- "verified": "2026-10-01",
+ "verified": "2026-12-03",
  "note": "Policy rate history for the rate-differentials page. ev rows are [decision date, new rate, effective date if different]. Fed is the target-range midpoint.",
  "banks": {
   "USD": {
@@ -26,8 +26,8 @@
      "2026-09-17"
     ]
    ],
-   "next": "2026-10-28",
-   "verif": "Every date matches the Fed table. It lists effective dates, the decision is the day before."
+   "next": "2026-12-09",
+   "verif": "Oct 28 2026 hold at 3.75 to 4.00% (midpoint 3.875) confirmed on the Fed statement. Earlier dates match the Fed table (decision is the day before the effective date)."
   },
   "EUR": {
    "start": 3,
@@ -63,8 +63,8 @@
      "2026-09-16"
     ]
    ],
-   "next": "2026-10-29",
-   "verif": "Every level and effective date matches the ECB table. Decisions land six days before they take effect."
+   "next": "2026-12-17",
+   "verif": "Oct 29 2026 hold confirmed on the ECB press release (deposit rate 2.50%). Earlier levels and effective dates match the ECB table."
   },
   "GBP": {
    "start": 4.75,
@@ -84,10 +84,14 @@
     [
      "2025-12-18",
      3.75
+    ],
+    [
+     "2026-11-05",
+     4
     ]
    ],
-   "next": "2026-11-05",
-   "verif": "Every date matches the Bank Rate history. Six holds in 2026 so far."
+   "next": "2026-12-17",
+   "verif": "Nov 5 2026 hike to 4.00% confirmed on the Bank of England site. Earlier dates match the Bank Rate history."
   },
   "JPY": {
    "start": 0.25,
@@ -110,8 +114,8 @@
      "2026-09-24"
     ]
    ],
-   "next": "2026-10-30",
-   "verif": "Sep 2026 checked against the BoJ statement, Dec 2025 and Jun 2026 against press and data providers. The Jan 2025 hike was not re-checked on the BoJ site."
+   "next": "2026-12-18",
+   "verif": "Oct 30 2026 hold at 1.25% (8-1 vote) from BoJ coverage. Sep 2026 checked against the BoJ statement; Dec 2025 and Jun 2026 against press and data providers. The Jan 2025 hike was not re-checked on the BoJ site."
   },
   "CHF": {
    "start": 0.5,
@@ -146,10 +150,14 @@
     [
      "2025-10-29",
      2.25
+    ],
+    [
+     "2026-10-28",
+     2.5
     ]
    ],
-   "next": "2026-10-28",
-   "verif": "Oct 2025 cut and seven straight holds confirmed. Earlier 2025 steps are checked against the Bank of Canada data feed on every load."
+   "next": "2026-12-09",
+   "verif": "Oct 28 2026 hike to 2.50% confirmed on the Bank of Canada site (first hike since July 2023). Earlier 2025 steps are checked against the Bank of Canada data feed on every load."
   },
   "AUD": {
    "start": 4.35,
@@ -188,10 +196,15 @@
      "2026-09-29",
      4.6,
      "2026-09-30"
+    ],
+    [
+     "2026-11-03",
+     4.85,
+     "2026-11-04"
     ]
    ],
-   "next": "2026-11-03",
-   "verif": "Feb and May 2025 match the RBA table. The Aug 2025 cut and the four 2026 hikes come from RBA statements and press."
+   "next": "2026-12-08",
+   "verif": "Nov 3 2026 hike to 4.85% (effective Nov 4, 6-3 vote) confirmed from RBA decision coverage. Feb and May 2025 match the RBA table. The Aug 2025 cut and the 2026 hikes come from RBA statements and press."
   },
   "NZD": {
    "start": 4.25,
@@ -229,8 +242,8 @@
      2.75
     ]
    ],
-   "next": "2026-10-28",
-   "verif": "Sep 2026 confirmed on the RBNZ site. Other dates come from RBNZ-linked news reports and a rate-history table."
+   "next": "2026-12-09",
+   "verif": "Oct 28 2026 hold at 2.75% (4-3 vote) confirmed on the RBNZ site. Sep 2026 confirmed on the RBNZ site. Other dates come from RBNZ-linked news reports and a rate-history table."
   }
  }
 }

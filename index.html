@@ -392,7 +392,7 @@ const fmtD=(t,o)=>new Date(t).toLocaleDateString('en-GB',Object.assign({timeZone
 const sg=(v,dp)=>{dp=dp==null?2:dp;const r=+v.toFixed(dp);return (r>0?'+':r<0?MINUS:'')+Math.abs(r).toFixed(dp)};
 const pct=v=>sg(v,1)+'%';
 const TODAY=new Date().toISOString().slice(0,10);
-let VERIFIED='2026-10-01',RATES_SRC='';
+let VERIFIED='2026-12-03',RATES_SRC='';
 const SINCE='2025-01-01';
 const ORDER=['EUR','GBP','AUD','NZD','USD','CAD','CHF','JPY'];
 const SYM='EUR,JPY,GBP,CHF,CAD,AUD,NZD';
@@ -401,36 +401,36 @@ const SYM='EUR,JPY,GBP,CHF,CAD,AUD,NZD';
 const CC={
 USD:{code:'Fed',bank:'Federal Reserve',name:'US dollar',what:'target range midpoint',start:4.375,
   ev:[['2025-09-17',4.125,'2025-09-18'],['2025-10-29',3.875,'2025-10-30'],['2025-12-10',3.625,'2025-12-11'],['2026-09-16',3.875,'2026-09-17']],
-  next:'2026-10-28',src:'https://www.federalreserve.gov/monetarypolicy/openmarket.htm',srcName:'Federal Reserve, policy tools',
-  verif:'Every date matches the Fed table. It lists effective dates, the decision is the day before.'},
+  next:'2026-12-09',src:'https://www.federalreserve.gov/monetarypolicy/openmarket.htm',srcName:'Federal Reserve, policy tools',
+  verif:'Oct 28 2026 hold at 3.75 to 4.00% (midpoint 3.875) confirmed on the Fed statement. Earlier dates match the Fed table (decision is the day before the effective date).'},
 EUR:{code:'ECB',bank:'European Central Bank',name:'Euro',what:'deposit facility',start:3.00,
   ev:[['2025-01-30',2.75,'2025-02-05'],['2025-03-06',2.50,'2025-03-12'],['2025-04-17',2.25,'2025-04-23'],['2025-06-05',2.00,'2025-06-11'],['2026-06-11',2.25,'2026-06-17'],['2026-09-10',2.50,'2026-09-16']],
-  next:'2026-10-29',src:'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html',srcName:'ECB, key interest rates',
-  verif:'Every level and effective date matches the ECB table. Decisions land six days before they take effect.'},
+  next:'2026-12-17',src:'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html',srcName:'ECB, key interest rates',
+  verif:'Oct 29 2026 hold confirmed on the ECB press release (deposit rate 2.50%). Earlier levels and effective dates match the ECB table.'},
 GBP:{code:'BoE',bank:'Bank of England',name:'Pound',what:'Bank Rate',start:4.75,
-  ev:[['2025-02-06',4.50],['2025-05-08',4.25],['2025-08-07',4.00],['2025-12-18',3.75]],
-  next:'2026-11-05',src:'https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp',srcName:'Bank of England, Bank Rate history',
-  verif:'Every date matches the Bank Rate history. Six holds in 2026 so far.'},
+  ev:[['2025-02-06',4.50],['2025-05-08',4.25],['2025-08-07',4.00],['2025-12-18',3.75],['2026-11-05',4.00]],
+  next:'2026-12-17',src:'https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp',srcName:'Bank of England, Bank Rate history',
+  verif:'Nov 5 2026 hike to 4.00% confirmed on the Bank of England site. Earlier dates match the Bank Rate history.'},
 JPY:{code:'BoJ',bank:'Bank of Japan',name:'Yen',what:'overnight call rate',start:0.25,
   ev:[['2025-01-24',0.50],['2025-12-19',0.75],['2026-06-16',1.00],['2026-09-18',1.25,'2026-09-24']],
-  next:'2026-10-30',src:'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/index.htm',srcName:'Bank of Japan, monetary policy releases',
-  verif:'Sep 2026 checked against the BoJ statement, Dec 2025 and Jun 2026 against press and data providers. The Jan 2025 hike was not re-checked on the BoJ site.'},
+  next:'2026-12-18',src:'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/index.htm',srcName:'Bank of Japan, monetary policy releases',
+  verif:'Oct 30 2026 hold at 1.25% (8-1 vote) from BoJ coverage. Sep 2026 checked against the BoJ statement; Dec 2025 and Jun 2026 against press and data providers. The Jan 2025 hike was not re-checked on the BoJ site.'},
 CHF:{code:'SNB',bank:'Swiss National Bank',name:'Franc',what:'SNB policy rate',start:0.50,
   ev:[['2025-03-20',0.25],['2025-06-19',0.00]],
   next:'2026-12-10',src:'https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy/decisions',srcName:'SNB, monetary policy decisions',
   verif:'Decision dates match the SNB list. The 0% level and the hold at every meeting since come from SNB releases and press.'},
 CAD:{code:'BoC',bank:'Bank of Canada',name:'Canadian dollar',what:'overnight rate target',start:3.25,
-  ev:[['2025-01-29',3.00],['2025-03-12',2.75],['2025-09-17',2.50],['2025-10-29',2.25]],
-  next:'2026-10-28',src:'https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/',srcName:'Bank of Canada, key interest rate',
-  verif:'Oct 2025 cut and seven straight holds confirmed. Earlier 2025 steps are checked against the Bank of Canada data feed on every load.'},
+  ev:[['2025-01-29',3.00],['2025-03-12',2.75],['2025-09-17',2.50],['2025-10-29',2.25],['2026-10-28',2.50]],
+  next:'2026-12-09',src:'https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/',srcName:'Bank of Canada, key interest rate',
+  verif:'Oct 28 2026 hike to 2.50% confirmed on the Bank of Canada site (first hike since July 2023). Earlier 2025 steps are checked against the Bank of Canada data feed on every load.'},
 AUD:{code:'RBA',bank:'Reserve Bank of Australia',name:'Australian dollar',what:'cash rate target',start:4.35,
-  ev:[['2025-02-18',4.10,'2025-02-19'],['2025-05-20',3.85,'2025-05-21'],['2025-08-12',3.60,'2025-08-13'],['2026-02-03',3.85,'2026-02-04'],['2026-03-17',4.10,'2026-03-18'],['2026-05-05',4.35,'2026-05-06'],['2026-09-29',4.60,'2026-09-30']],
-  next:'2026-11-03',src:'https://www.rba.gov.au/statistics/cash-rate/',srcName:'RBA, cash rate target',
-  verif:'Feb and May 2025 match the RBA table. The Aug 2025 cut and the four 2026 hikes come from RBA statements and press.'},
+  ev:[['2025-02-18',4.10,'2025-02-19'],['2025-05-20',3.85,'2025-05-21'],['2025-08-12',3.60,'2025-08-13'],['2026-02-03',3.85,'2026-02-04'],['2026-03-17',4.10,'2026-03-18'],['2026-05-05',4.35,'2026-05-06'],['2026-09-29',4.60,'2026-09-30'],['2026-11-03',4.85,'2026-11-04']],
+  next:'2026-12-08',src:'https://www.rba.gov.au/statistics/cash-rate/',srcName:'RBA, cash rate target',
+  verif:'Nov 3 2026 hike to 4.85% (effective Nov 4, 6-3 vote) confirmed from RBA decision coverage. Feb and May 2025 match the RBA table. The Aug 2025 cut and the 2026 hikes come from RBA statements and press.'},
 NZD:{code:'RBNZ',bank:'Reserve Bank of New Zealand',name:'NZ dollar',what:'official cash rate',start:4.25,
   ev:[['2025-02-19',3.75],['2025-04-09',3.50],['2025-05-28',3.25],['2025-08-20',3.00],['2025-10-08',2.50],['2025-11-26',2.25],['2026-07-08',2.50],['2026-09-02',2.75]],
-  next:'2026-10-28',src:'https://www.rbnz.govt.nz/monetary-policy/about-monetary-policy/the-official-cash-rate',srcName:'RBNZ, official cash rate',
-  verif:'Sep 2026 confirmed on the RBNZ site. Other dates come from RBNZ-linked news reports and a rate-history table.'}
+  next:'2026-12-09',src:'https://www.rbnz.govt.nz/monetary-policy/about-monetary-policy/the-official-cash-rate',srcName:'RBNZ, official cash rate',
+  verif:'Oct 28 2026 hold at 2.75% (4-3 vote) confirmed on the RBNZ site. Sep 2026 confirmed on the RBNZ site. Other dates come from RBNZ-linked news reports and a rate-history table.'}
 };
 const CFG=Object.assign({oandaProxy:'',candleLabel:'OANDA mid prices',ratesUrl:'https://raw.githubusercontent.com/Ankyra1/ankyra-rates/main/rates.json'},window.RD_CONFIG||{});
 const EVENTS=[],ASTEPS=[];
