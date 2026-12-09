@@ -38,7 +38,7 @@ const FEEDS = {
 
 // REPORT-ONLY feeds: logged but never written until the log has matched reality on a real run.
 // To switch one on, delete its name from REPORT_ONLY.
-const REPORT_ONLY = new Set(['AUD', 'NZD', 'GBP']);
+const REPORT_ONLY = new Set(['NZD']); // RBNZ site returns 403 to automated requests, so NZD stays manual
 FEEDS.AUD = async () => {
   try { const r = parseRBA(await getText('https://www.rba.gov.au/statistics/tables/csv/a2-data.csv')); return { ...r, src: 'RBA table A2', effective: true }; }
   catch (e) { const r = parseRBAHome(await getText('https://www.rba.gov.au/')); return { ...r, src: 'rba.gov.au homepage card', effective: true }; }
@@ -78,7 +78,7 @@ for (const [c, fn] of Object.entries(FEEDS)) {
 }
 
 // Banks with no feed: report any meeting that has passed since the table was verified.
-for (const c of ['AUD', 'NZD', 'GBP', 'JPY', 'CHF']) {
+for (const c of ['NZD', 'JPY', 'CHF']) {
   const b = j.banks[c];
   if (b.next <= today && j.verified < b.next) problems.push(`${c}: meeting on ${b.next} has passed and needs a manual check (no official feed wired up).`);
 }
