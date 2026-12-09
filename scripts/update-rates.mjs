@@ -4,6 +4,7 @@
 // If one of their meetings has passed, the script lists it so the page notice stays honest.
 // Safety: a change is only written if it is new, within MAX_MOVE_BP, and from an official feed.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { parseRBNZ, parseRBA, parseRBAHome } from './parsers.mjs';
 
 const FILE = process.env.RATES_FILE || 'rates.json';
 const MAX_MOVE_BP = 100;
@@ -35,6 +36,15 @@ const FEEDS = {
   },
 };
 
+// REPORT-ONLY feeds: logged but never written until the log has matched reality on a real run.
+// To switch one on, delete its name from REPORT_ONLY.
+const REPORT_ONLY = new Set(['AUD', 'NZD']);
+FEEDS.AUD = async () => {
+  try { const r = parseRBA(await getText('https://www.rba.gov.au/statistics/tables/csv/a2-data.csv')); return { ...r, src: 'RBA table A2', effective: true }; }
+  catch (e) { const r = parseRBAHome(await getText('https://www.rba.gov.au/')); return { ...r, src: 'rba.gov.au homepage card', effective: true }; }
+};
+FEEDS.NZD = async () => { const r = parseRBNZ(await getText('https://www.rbnz.govt.nz/monetary-policy/official-cash-rate')); return { ...r, src: 'rbnz.govt.nz OCR page' }; };
+
 const j = JSON.parse(readFileSync(FILE, 'utf8'));
 const mock = process.env.MOCK_FEEDS ? JSON.parse(readFileSync(process.env.MOCK_FEEDS, 'utf8')) : null;
 const log = [], problems = [];
@@ -46,8 +56,9 @@ for (const [c, fn] of Object.entries(FEEDS)) {
     const f = mock ? mock[c] : await fn();
     if (!f || typeof f.level !== 'number' || isNaN(f.level)) throw new Error('bad feed value');
     const cur = b.ev.length ? b.ev[b.ev.length - 1][1] : b.start;
-    if (Math.abs(f.level - cur) < 1e-9) { log.push(`${c}: feed ${f.level}% matches table (${f.src})`); continue; }
+    if (Math.abs(f.level - cur) < 1e-9) { if (REPORT_ONLY.has(c)) log.push(`${c}: report-only feed read OK`); log.push(`${c}: feed ${f.level}% matches table (${f.src})`); continue; }
     const bp = Math.round((f.level - cur) * 100);
+    if (REPORT_ONLY.has(c)) { problems.push(`${c}: REPORT ONLY. Feed says ${f.level}% (${f.date}, ${f.src}), table has ${cur}% (${bp} bp difference). Not written.`); continue; }
     if (Math.abs(bp) > MAX_MOVE_BP) { problems.push(`${c}: feed ${f.level}% vs table ${cur}% is ${bp} bp, over the ${MAX_MOVE_BP} bp safety limit. Not written.`); continue; }
     // Decision date: the scheduled meeting date if it has arrived, else the feed's own date.
     const decision = (b.next && b.next <= today && b.next <= f.date) || (b.next && b.next <= today && f.effective) ? b.next : f.date;

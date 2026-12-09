@@ -213,7 +213,7 @@
     ]
    ],
    "next": "2027-02-09",
-   "verif": "Dec 8 2026 hold at 4.85% (unanimous) from press coverage. Earlier changes unchanged."
+   "verif": "Dec 8 2026 hold at 4.85% confirmed on rba.gov.au (effective date 9 Dec 2026 shown). Next decision 9 Feb 2027 also from the RBA site."
   },
   "NZD": {
    "start": 4.25,
@@ -288,6 +288,6 @@
    "2026-12-10",
    "2027-03-18"
   ],
-  "_note": "Only the RBNZ next date (10 Feb 2027) is confirmed on the bank's own site. All other dates after Dec 9 2026 come from a third-party calendar (interestratedecision.com). Confirm against each bank's own schedule."
+  "_note": "Only the RBNZ (10 Feb 2027) and RBA (9 Feb 2027) next dates are confirmed on the banks' own sites. All other dates after Dec 9 2026 come from a third-party calendar (interestratedecision.com). Confirm against each bank's own schedule."
  }
 }
