@@ -256,7 +256,7 @@
     ]
    ],
    "next": "2027-02-10",
-   "verif": "Dec 9 2026 hike to 3.00% from RBNZ release as reported by ActionForex and RNZ. Not yet re-checked on rbnz.govt.nz."
+   "verif": "Dec 9 2026 hike to 3.00% confirmed on rbnz.govt.nz (updated 2:00pm 9 Dec). Next decision 10 Feb 2027 also from the RBNZ site."
   }
  },
  "meetings": {
@@ -288,6 +288,6 @@
    "2026-12-10",
    "2027-03-18"
   ],
-  "_note": "Meeting dates after Dec 9 2026 taken from a third-party calendar (interestratedecision.com). Confirm against each bank's own schedule."
+  "_note": "Fed, BoC and RBNZ next dates confirmed on their own sites or in decision coverage where noted; all other dates after Dec 9 2026 come from a third-party calendar (interestratedecision.com). Confirm against each bank's own schedule."
  }
 }
