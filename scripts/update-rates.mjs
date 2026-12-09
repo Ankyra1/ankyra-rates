@@ -38,12 +38,15 @@ const FEEDS = {
 
 // REPORT-ONLY feeds: logged but never written until the log has matched reality on a real run.
 // To switch one on, delete its name from REPORT_ONLY.
-const REPORT_ONLY = new Set(['AUD', 'NZD']);
+const REPORT_ONLY = new Set(['AUD', 'NZD', 'GBP']);
 FEEDS.AUD = async () => {
   try { const r = parseRBA(await getText('https://www.rba.gov.au/statistics/tables/csv/a2-data.csv')); return { ...r, src: 'RBA table A2', effective: true }; }
   catch (e) { const r = parseRBAHome(await getText('https://www.rba.gov.au/')); return { ...r, src: 'rba.gov.au homepage card', effective: true }; }
 };
 FEEDS.NZD = async () => { const r = parseRBNZ(await getText('https://www.rbnz.govt.nz/monetary-policy/official-cash-rate')); return { ...r, src: 'rbnz.govt.nz OCR page' }; };
+
+// Bank of England: official series IUDBEDR (Bank Rate) from the BoE database, CSV. Dates there are effective dates.
+FEEDS.GBP = async () => { const r = parseRBA(await getText('https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2025&Dateto=now&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N')); return { ...r, src: 'Bank of England database IUDBEDR' }; };
 
 const j = JSON.parse(readFileSync(FILE, 'utf8'));
 const mock = process.env.MOCK_FEEDS ? JSON.parse(readFileSync(process.env.MOCK_FEEDS, 'utf8')) : null;
