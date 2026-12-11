@@ -1,5 +1,5 @@
 {
- "verified": "2026-12-09",
+ "verified": "2026-12-10",
  "note": "Policy rate history for the rate-differentials page. ev rows are [decision date, new rate, effective date if different]. Fed is the target-range midpoint.",
  "banks": {
   "USD": {
@@ -134,8 +134,8 @@
      0
     ]
    ],
-   "next": "2026-12-10",
-   "verif": "Decision dates match the SNB list. The 0% level and the hold at every meeting since come from SNB releases and press."
+   "next": "2027-03-18",
+   "verif": "Dec 10 2026 hold at 0% confirmed on the SNB press release and Babypips coverage. Next assessment 18 Mar 2027 from the SNB time schedule. Decision dates match the SNB list."
   },
   "CAD": {
    "start": 3.25,
@@ -288,6 +288,6 @@
    "2026-12-10",
    "2027-03-18"
   ],
-  "_note": "Only the RBNZ (10 Feb 2027) and RBA (9 Feb 2027) next dates are confirmed on the banks' own sites. All other dates after Dec 9 2026 come from a third-party calendar (interestratedecision.com). Confirm against each bank's own schedule."
+  "_note": "Only the RBNZ (10 Feb 2027), RBA (9 Feb 2027) and SNB (18 Mar 2027) next dates are confirmed on the banks' own sites. All other dates after Dec 9 2026 come from a third-party calendar (interestratedecision.com). Confirm against each bank's own schedule."
  }
 }
