@@ -393,7 +393,7 @@ const fmtD=(t,o)=>new Date(t).toLocaleDateString('en-GB',Object.assign({timeZone
 const sg=(v,dp)=>{dp=dp==null?2:dp;const r=+v.toFixed(dp);return (r>0?'+':r<0?MINUS:'')+Math.abs(r).toFixed(dp)};
 const pct=v=>sg(v,1)+'%';
 const TODAY=new Date().toISOString().slice(0,10);
-let VERIFIED='2026-12-10',RATES_SRC='';
+let VERIFIED='2026-12-17',RATES_SRC='';
 const SINCE='2025-01-01';
 const ORDER=['EUR','GBP','AUD','NZD','USD','CAD','CHF','JPY'];
 const SYM='EUR,JPY,GBP,CHF,CAD,AUD,NZD';
@@ -405,13 +405,13 @@ USD:{code:'Fed',bank:'Federal Reserve',name:'US dollar',what:'target range midpo
   next:'2027-01-27',src:'https://www.federalreserve.gov/monetarypolicy/openmarket.htm',srcName:'Federal Reserve, policy tools',
   verif:'Dec 9 2026 hike to 4.00 to 4.25% (midpoint 4.125) confirmed against the Fed\'s own policy rate table (effective Dec 10). Earlier dates match the same table.'},
 EUR:{code:'ECB',bank:'European Central Bank',name:'Euro',what:'deposit facility',start:3.00,
-  ev:[['2025-01-30',2.75,'2025-02-05'],['2025-03-06',2.50,'2025-03-12'],['2025-04-17',2.25,'2025-04-23'],['2025-06-05',2.00,'2025-06-11'],['2026-06-11',2.25,'2026-06-17'],['2026-09-10',2.50,'2026-09-16']],
-  next:'2026-12-17',src:'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html',srcName:'ECB, key interest rates',
-  verif:'Oct 29 2026 hold confirmed on the ECB press release (deposit rate 2.50%). Earlier levels and effective dates match the ECB table.'},
+  ev:[['2025-01-30',2.75,'2025-02-05'],['2025-03-06',2.50,'2025-03-12'],['2025-04-17',2.25,'2025-04-23'],['2025-06-05',2.00,'2025-06-11'],['2026-06-11',2.25,'2026-06-17'],['2026-09-10',2.50,'2026-09-16'],['2026-12-17',2.75,'2026-12-23']],
+  next:'2027-02-04',src:'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html',srcName:'ECB, key interest rates',
+  verif:'Dec 17 2026 hike to 2.75% deposit rate (effective Dec 23) confirmed from Euronews, Babypips and StockAnalysis quoting the ECB statement; the ECB site itself was not reachable. Next meeting 4 Feb 2027 from the same coverage. Earlier levels and effective dates match the ECB table.'},
 GBP:{code:'BoE',bank:'Bank of England',name:'Pound',what:'Bank Rate',start:4.75,
   ev:[['2025-02-06',4.50],['2025-05-08',4.25],['2025-08-07',4.00],['2025-12-18',3.75],['2026-11-05',4.00]],
-  next:'2026-12-17',src:'https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp',srcName:'Bank of England, Bank Rate history',
-  verif:'Nov 5 2026 hike to 4.00% confirmed on the Bank of England site. Earlier dates match the Bank Rate history.'},
+  next:'2027-02-04',src:'https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp',srcName:'Bank of England, Bank Rate history',
+  verif:'Dec 17 2026 hold at 4.00% (5-4 vote) confirmed from MoneyWeek and Briefs coverage; the Bank of England site itself was not reachable. Next decision 4 Feb 2027 from the same coverage. Earlier dates match the Bank Rate history.'},
 JPY:{code:'BoJ',bank:'Bank of Japan',name:'Yen',what:'overnight call rate',start:0.25,
   ev:[['2025-01-24',0.50],['2025-12-19',0.75],['2026-06-16',1.00],['2026-09-18',1.25,'2026-09-24']],
   next:'2026-12-18',src:'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/index.htm',srcName:'Bank of Japan, monetary policy releases',

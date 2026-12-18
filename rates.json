@@ -1,5 +1,5 @@
 {
- "verified": "2026-12-10",
+ "verified": "2026-12-17",
  "note": "Policy rate history for the rate-differentials page. ev rows are [decision date, new rate, effective date if different]. Fed is the target-range midpoint.",
  "banks": {
   "USD": {
@@ -66,10 +66,15 @@
      "2026-09-10",
      2.5,
      "2026-09-16"
+    ],
+    [
+     "2026-12-17",
+     2.75,
+     "2026-12-23"
     ]
    ],
-   "next": "2026-12-17",
-   "verif": "Oct 29 2026 hold confirmed on the ECB press release (deposit rate 2.50%). Earlier levels and effective dates match the ECB table."
+   "next": "2027-02-04",
+   "verif": "Dec 17 2026 hike to 2.75% deposit rate (effective Dec 23) confirmed from Euronews, Babypips and StockAnalysis quoting the ECB statement; the ECB site itself was not reachable. Next meeting 4 Feb 2027 from the same coverage. Earlier levels and effective dates match the ECB table."
   },
   "GBP": {
    "start": 4.75,
@@ -95,8 +100,8 @@
      4
     ]
    ],
-   "next": "2026-12-17",
-   "verif": "Nov 5 2026 hike to 4.00% confirmed on the Bank of England site. Earlier dates match the Bank Rate history."
+   "next": "2027-02-04",
+   "verif": "Dec 17 2026 hold at 4.00% (5-4 vote) confirmed from MoneyWeek and Briefs coverage; the Bank of England site itself was not reachable. Next decision 4 Feb 2027 from the same coverage. Earlier dates match the Bank Rate history."
   },
   "JPY": {
    "start": 0.25,
@@ -273,11 +278,9 @@
    "2027-02-09"
   ],
   "EUR": [
-   "2026-12-17",
    "2027-02-04"
   ],
   "GBP": [
-   "2026-12-17",
    "2027-02-04"
   ],
   "JPY": [
