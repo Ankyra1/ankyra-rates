@@ -393,7 +393,7 @@ const fmtD=(t,o)=>new Date(t).toLocaleDateString('en-GB',Object.assign({timeZone
 const sg=(v,dp)=>{dp=dp==null?2:dp;const r=+v.toFixed(dp);return (r>0?'+':r<0?MINUS:'')+Math.abs(r).toFixed(dp)};
 const pct=v=>sg(v,1)+'%';
 const TODAY=new Date().toISOString().slice(0,10);
-let VERIFIED='2026-12-17',RATES_SRC='';
+let VERIFIED='2026-12-18',RATES_SRC='';
 const SINCE='2025-01-01';
 const ORDER=['EUR','GBP','AUD','NZD','USD','CAD','CHF','JPY'];
 const SYM='EUR,JPY,GBP,CHF,CAD,AUD,NZD';
@@ -413,9 +413,9 @@ GBP:{code:'BoE',bank:'Bank of England',name:'Pound',what:'Bank Rate',start:4.75,
   next:'2027-02-04',src:'https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp',srcName:'Bank of England, Bank Rate history',
   verif:'Dec 17 2026 hold at 4.00% (5-4 vote) confirmed from MoneyWeek and Briefs coverage; the Bank of England site itself was not reachable. Next decision 4 Feb 2027 from the same coverage. Earlier dates match the Bank Rate history.'},
 JPY:{code:'BoJ',bank:'Bank of Japan',name:'Yen',what:'overnight call rate',start:0.25,
-  ev:[['2025-01-24',0.50],['2025-12-19',0.75],['2026-06-16',1.00],['2026-09-18',1.25,'2026-09-24']],
-  next:'2026-12-18',src:'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/index.htm',srcName:'Bank of Japan, monetary policy releases',
-  verif:'Oct 30 2026 hold at 1.25% (8-1 vote) from BoJ coverage. Sep 2026 checked against the BoJ statement; Dec 2025 and Jun 2026 against press and data providers. The Jan 2025 hike was not re-checked on the BoJ site.'},
+  ev:[['2025-01-24',0.50],['2025-12-19',0.75],['2026-06-16',1.00],['2026-09-18',1.25,'2026-09-24'],['2026-12-18',1.50]],
+  next:'2027-01-22',src:'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/index.htm',srcName:'Bank of Japan, monetary policy releases',
+  verif:'Dec 18 2026 hike to 1.5% (from 1.25%, 7-2 vote) confirmed on the BoJ guideline release and Reuters and The Star coverage. Next meeting 22 Jan 2027 comes from a third-party calendar, not confirmed on the BoJ site. Earlier dates match the BoJ statements and press.'},
 CHF:{code:'SNB',bank:'Swiss National Bank',name:'Franc',what:'SNB policy rate',start:0.50,
   ev:[['2025-03-20',0.25],['2025-06-19',0.00]],
   next:'2027-03-18',src:'https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy/decisions',srcName:'SNB, monetary policy decisions',

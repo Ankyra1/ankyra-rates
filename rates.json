@@ -126,10 +126,14 @@
      "2026-09-18",
      1.25,
      "2026-09-24"
+    ],
+    [
+     "2026-12-18",
+     1.5
     ]
    ],
-   "next": "2026-12-18",
-   "verif": "Oct 30 2026 hold at 1.25% (8-1 vote) from BoJ coverage. Sep 2026 checked against the BoJ statement; Dec 2025 and Jun 2026 against press and data providers. The Jan 2025 hike was not re-checked on the BoJ site."
+   "next": "2027-01-22",
+   "verif": "Dec 18 2026 hike to 1.5% (from 1.25%, 7-2 vote) confirmed on the BoJ guideline release and Reuters and The Star coverage. Next meeting 22 Jan 2027 comes from a third-party calendar, not confirmed on the BoJ site. Earlier dates match the BoJ statements and press."
   },
   "CHF": {
    "start": 0.5,
@@ -288,7 +292,6 @@
    "2027-02-04"
   ],
   "JPY": [
-   "2026-12-18",
    "2027-01-22"
   ],
   "CHF": [
